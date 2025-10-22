@@ -13,7 +13,7 @@ class TodoApp extends StatefulWidget{
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'simple To-D0 App',
+      title: 'pip',
       theme: ThemeData(
         primarySwatch: Colors.cyan,
       ),
