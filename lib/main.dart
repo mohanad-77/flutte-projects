@@ -1,62 +1,135 @@
 import 'package:flutter/material.dart';
 
-void main(){
-  runApp(const TodoApp());
-}
-class TodoApp extends StatefulWidget{
-  const TodoApp({super.key});
-  @override
-  State<StatefulWidget> createState()=> ToDoAppState();
-
-
-}
-@override
-Widget build(BuildContext context) {
-  return MaterialApp(
-    title: 'simple To-D0 App',
-    theme: ThemeData(
-      primarySwatch: Colors.cyan,
-    ),
-  );
+void main() {
+  runApp(const MyApp());
 }
 
-class ToDoAppState extends State<TodoApp> {
-  final List<String>_todos = [];
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-  void addTodoItem(String task) {
-    if (task.isNotEmpty) {
-      setState(() {
-        _todos.add(task);
-      });
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return MaterialApp(
+      title: 'container',
+      debugShowCheckedModeBanner: false,
       home: Scaffold(
         appBar: AppBar(
-          title: Text('simple to do App'),
+          centerTitle: true,
+          title: Text('CV'),
+          backgroundColor: Colors.blue,
         ),
         body: Column(
-          children: <Widget>[
-            TextField(
-              onSubmitted: addTodoItem, decoration: InputDecoration(
-                labelText: 'Enter a new task'
+          children: [
+            Container(
+              width: double.infinity,
+              color: Colors.cyan,
+              child: Column(
+                children: [
+                  CircleAvatar(
+                    radius: 50,
+                  ),
+                  Text('Mohanad Bataher'),
+                  Text('Devloper')
+
+                ],
+              ),
+
             ),
+
+            Text('CONTACT'),
+            Container(
+              width: 410,
+              height: 100,
+              color: Colors.cyan,
+              child: Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Phone'),
+                      Text('776506175'),
+
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Email'),
+                      Text('mohanad@gmail.com'),
+
+                    ],
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Address'),
+                      Text('Hadrmout.tareem'),
+
+                    ],
+                  ),
+
+
+                ],
+              ),
+
             ),
-            Expanded(child: ListView.builder(itemCount: _todos.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(_todos[index]),
-                  );
-                }
-            ),)
+            Text('Skills'),
+            Container(
+                width: 410,
+                height: 110,
+                color: Colors.cyan,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('SQL Database Managment'),
+                        Text('python'),
+                        Text('java'),
+                        Text('web design'),
+                        Text('photoshop'),
+
+
+                      ],
+                    )
+                  ],
+                )
+
+            ),
+            Text('Languages'),
+            Container(
+              width: 410,
+              height: 110,
+              color: Colors.cyan,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('ARABIC'),
+                  Text('English'),
+                  Text('French')
+                ],
+              ),
+
+            ),
+            Text('HOBBIES'),
+            Container(
+              width: 410,
+              height: 110,
+              color: Colors.cyan,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('writing'),
+
+                  Text('music')
+                ],
+              ),
+            )
           ],
         ),
       ),
-    );
-  }
 
-}
+    );
+  }}
